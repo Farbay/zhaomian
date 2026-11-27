@@ -12,11 +12,10 @@
 | `intent` | string | Onboarding 意图；未收集时为空字符串 |
 | `createTime` | number | 注册时间，毫秒时间戳 |
 | `status` | number | 账号状态：`2` 已完成引导，可正常使用；`1` 已认证但未完成引导 |
-| `onboardingConfirmed` | number | Onboarding 确认状态：`1` 已确认、`0` 未确认 |
 
 账号不存在时返回业务码 `100`；账号状态异常时在鉴权阶段返回 HTTP 401。
 
 ## 注意
 
-- 展示 UID、意图、账号状态与 Onboarding 是否确认。
-- Onboarding 未完成时，按 `confirm-onboarding.md` 的检查清单提示下一步操作。
+- 手机认证、创建名片、加入圈子和选择意图四项齐备后自动完成引导，无需确认接口。
+- 引导未完成时提示补齐缺失资料；以查询返回的账号状态为准。

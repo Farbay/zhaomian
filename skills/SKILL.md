@@ -1,6 +1,6 @@
 ---
 name: zhaomian-skills
-version: 20261127152953
+version: 20261127223103
 description: 照面小程序 — 账号引导与验证码、个人名片、图片上传、标签/问答/社媒/履历管理、圈子搜索与加入、活动搜索、报名、取消报名、个人活动创建与管理、知识库分组/目录/文章管理
 ---
 
@@ -28,7 +28,6 @@ npx skills add https://cnb.cool/farbay/zhaomian.git -g -y
 | 获取账号信息 | 我的账号 | GET | `/open/account` | `account/get-account.md` |
 | 获取 Onboarding 意图码表 | 我的意图是什么 / 有哪些意图 | GET | `/open/basic/onboarding-intent-codes` | `account/get-intent-codes.md` |
 | 更新用户意图 | 换个意图 | PUT | `/open/account/intent` | `account/update-intent.md` |
-| 确认 Onboarding 完成 | 引导做完了吗 | PUT | `/open/account/onboarding-confirmed` | `account/confirm-onboarding.md` |
 | 获取未读消息总数 | 有未读消息吗 | GET | `/open/user/unread-counts` | `account/get-unread-counts.md` |
 | 发送短信 / 邮箱验证码 | 发短信验证码 / 表单要邮箱验证码 | POST | `/open/basic/mobile/captcha`、`/open/basic/email/captcha` | `account/send-captcha.md` |
 | 获取个人名片 | 看看我的名片 | GET | `/open/user/profile` | `profile/get-profile.md` |
