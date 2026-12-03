@@ -14,7 +14,7 @@
 | `gender` | number | 性别：`0` 未知、`1` 男性、`2` 女性 |
 | `birthday` | string | 生日，`YYYY-MM-DD`；未填写时为空字符串 |
 | `avatarImageId` | string | 头像图片 ID |
-| `qrCodeImageId` | string | 名片二维码图片 ID；未生成时可能为空 |
+| `qrCodeImageId` | string | 名片二维码图片 ID；缺失时尝试生成，生成失败时可能为空 |
 | `bio` | string | 个人简介；未填写时为空字符串 |
 | `identity` | string | 身份信息，如「远湾产品经理」 |
 | `createTime` | number | 创建时间，毫秒时间戳 |

@@ -46,7 +46,7 @@ Body 以下字段全部必传且不能为 `null`；integer 为 JSON 整数，不
 | `data.eid` | 新建活动 ID，保存用于查询与管理 |
 | `data.qrCodeImageId` | 二维码图片 ID，生成失败时为 `""`；非空时按图片文档组装预览地址 |
 
-成功后提示已提交审核；实际状态可用 `../event/get-management.md` 查询。超时或 HTTP 5xx 后禁止直接重试，先按 `../event/list-created-events.md` 核对，无法确认则停止并让用户决定，避免重复创建。
+成功后提示已提交审核，并按 `../SKILL.md` 的「名片、活动变更后主动展示二维码」规则展示二维码图片；优先使用本次响应的非空 `qrCodeImageId`，为空时查询一次 `../event/get-management.md` 获取二维码及实际状态。超时或 HTTP 5xx 后禁止直接重试，先按 `../event/list-created-events.md` 核对，无法确认则停止并让用户决定，避免重复创建。
 
 ## 示例
 
