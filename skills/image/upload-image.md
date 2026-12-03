@@ -35,6 +35,7 @@
 | `topicConversationShare` | 群聊分享图 | `topic/conversation/share/{imageId}` |
 | `eventSubmission` | 活动报名图片 | `user/{uid}/event/submission/{imageId}` |
 | `eventBanner` | 活动封面图，长宽比必须 1:1 | `event/banner/{imageId}` |
+| `knowledgeQrCode` | 知识库文章二维码 | `knowledge/qrcode/{imageId}` |
 | `groupAvatar` | 社群头像 | `group/avatar/{imageId}` |
 | `groupShare` | 社群分享图 | `group/share/{imageId}` |
 | `groupQrCode` | 社群二维码 | `group/qrcode/{imageId}` |
@@ -120,6 +121,7 @@ curl -X PUT "${UPLOAD_ADDRESS}" \
 | 活动 `coverImageId` / `bannerImageIds` | `event/banner/{imageId}` | `!750wp` |
 | 活动 `qrCodeImageId` | `event/qrcode/{imageId}` | `!750wp` |
 | 活动报名表单图片 | `user/{uid}/event/submission/{imageId}` | `!750wp` |
+| 知识库文章 `qrCodeImageId` | `knowledge/qrcode/{imageId}` | `!750wp` |
 
 例：活动创建接口返回 `qrCodeImageId=019e0c48-01d8-7ec1-8d91-c6165b7ba536` 时，预览地址为 `https://cdn.zm.bio/event/qrcode/019e0c48-01d8-7ec1-8d91-c6165b7ba536!750wp`。
 

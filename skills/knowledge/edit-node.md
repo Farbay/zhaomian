@@ -29,7 +29,7 @@
 编辑文章并保存草稿：
 
 ```json
-{"title":"快速开始","icon":"","bodyMarkdown":"# 快速开始\n\n更新后的内容。","parentNodeId":"019f1000-0000-7000-8000-000000000002"}
+{"title":"快速开始","icon":"","bodyMarkdown":"更新后的内容。","parentNodeId":"019f1000-0000-7000-8000-000000000002"}
 ```
 
 成功返回 `data.nodeId`。

@@ -40,9 +40,9 @@
 创建文章草稿：
 
 ```json
-{"nodeType":3,"parentNodeId":"019f1000-0000-7000-8000-000000000002","title":"快速开始","icon":"","bodyMarkdown":"# 快速开始\n\n欢迎使用。","saveMode":"draft"}
+{"nodeType":3,"parentNodeId":"019f1000-0000-7000-8000-000000000002","title":"快速开始","icon":"","bodyMarkdown":"欢迎使用。","saveMode":"draft"}
 ```
 
 ## 响应
 
-成功返回 `data.nodeId`，为新结点的 UUIDv7 ID。发布草稿前按 `get-node.md` 读取当前 `draftHistoryId`。创建超时后先查询结点树或文章列表确认结果，不直接重复创建。
+成功返回 `data.nodeId`，为新结点的 UUIDv7 ID。文章以 `saveMode=publish` 创建成功后，按 `../SKILL.md` 的「发布后主动展示二维码」规则查询详情并展示图片；仅创建草稿不展示文章阅读码，也不自动发布。发布草稿前按 `get-node.md` 读取当前 `draftHistoryId`。创建超时后先查询结点树或文章列表确认结果，不直接重复创建。

@@ -16,7 +16,7 @@
 完整提交四个字段，不提交身份或版本 ID。编辑已有文章前按 `get-node.md` 读取当前草稿或发布内容，保留未修改的字段。有线上内容时只更新草稿，不替换线上正文；位置变更立即生效。
 
 ```json
-{"title":"快速开始","icon":"","bodyMarkdown":"# 快速开始\n\n待完善的正文。","parentNodeId":"019f1000-0000-7000-8000-000000000002"}
+{"title":"快速开始","icon":"","bodyMarkdown":"待完善的正文。","parentNodeId":"019f1000-0000-7000-8000-000000000002"}
 ```
 
 成功返回 `data.nodeId`。保存草稿不等于发布；仅当用户已明确确认发布时，才按 `get-node.md` 读取当前 `draftHistoryId` 并按 `publication.md` 发布。

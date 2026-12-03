@@ -25,6 +25,7 @@
 | knowledgeId、nodeId、nodeType | 知识库 ID、结点 ID、类型（`3`） |
 | status | `0` 未发布、`1` 已发布、`-1` 已下架 |
 | hasDraft | 是否有当前草稿，boolean |
+| qrCodeImageId | 文章阅读二维码图片 ID；仅已发布且有发布内容时提供，未发布、已下架或生成失败时为空字符串 |
 | author | 作者对象：`uid`、`pid`、`name`、`avatarImageId` |
 | parentNodeId、path | 所属分组或目录 ID、从分组到父目录的路径 |
 | effectiveVisibility | 继承的阅读范围：`1` 所有人、`2` 圈子有效成员、`3` 知识库运营者 |
@@ -36,3 +37,5 @@
 内容对象均含 `historyId`、`title`、`icon`、`bodyMarkdown`、`savedBy`、`createTime`；保存者对象字段与 `author` 相同。文章标题、图标和正文从内容对象读取，不从详情顶层猜测。
 
 编辑时优先取 `draftContent`，无草稿时取 `liveContent`。发布现有草稿必须使用本次详情返回的 `draftHistoryId`。读取文章草稿不表示其已经发布。
+
+`qrCodeImageId` 非空时，按 `../image/upload-image.md` 的知识库文章二维码路径展示图片。二维码始终打开当前已发布内容；即使 `hasDraft=true`，也不是当前草稿的预览入口。扫码仍受所属分组阅读权限限制。分组、目录详情没有该字段。
