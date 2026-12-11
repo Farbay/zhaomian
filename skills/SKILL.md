@@ -1,7 +1,7 @@
 ---
 name: zhaomian-skills
-version: 20261203164715
-description: 照面小程序 — 账号引导与验证码、个人名片、图片上传、标签/问答/社媒/履历管理、圈子搜索与加入、活动搜索、报名、取消报名、个人活动创建与管理、知识库分组/目录/文章管理
+version: 20261211144915
+description: 照面小程序 — 账号引导与验证码、个人名片、图片上传、标签/问答/社媒/履历管理、圈子搜索与加入、活动搜索、报名、取消报名、个人或圈子活动创建与管理、知识库分组/目录/文章管理
 ---
 
 # 照面小程序
@@ -58,7 +58,7 @@ npx skills add https://cnb.cool/farbay/zhaomian.git -g -y
 | 查询圈子申请最近记录 | 我的申请通过了吗 | GET | `/open/circles/{cid}/submissions/latest` | `circle/get-latest-submission.md` |
 | 申请加入圈子 | 加入这个圈子 | POST | `/open/circles/{cid}/submissions` | `circle/join-circle.md` |
 | 创建圈子活动 | 在圈子里办个活动 | POST | `/open/circles/{cid}/events` | `circle/create-event.md` |
-| 创建个人活动 | 创建个人活动 | POST | `/open/events` | `event/create-event.md` |
+| 创建活动（个人或圈子） | 办个活动 / 创建个人活动 / 自定义圈子活动 | POST | `/open/events` | `event/create-event.md` |
 | 修改活动 | 修改活动 | PUT | `/open/events/{eid}` | `event/update-event.md` |
 | 更新活动状态 | 更新活动状态 | PUT | `/open/events/{eid}/status` | `event/update-status.md` |
 | 更新活动报名表 | 更新活动报名表 | PUT | `/open/events/{eid}/form` | `event/bind-form.md` |
@@ -173,6 +173,10 @@ curl -X POST "${FARBAY_OPEN_HOST}/open/user/tags" \
 - 活动报名在已有待审核或已通过记录时返回原记录；圈子申请在已加入或已有待处理申请时返回业务提示，不直接返回原记录。超时后先查询最近记录，不因不会重复创建就无条件重试，验证组件也可能需要重新获取真实验证码 / 授权码
 - 网络超时或 HTTP 5xx 可按接口文档决定是否重试；创建活动先查询结果，禁止直接重试。HTTP 4xx 和业务码非 0 时不要原样重试，先按 `msg` 修正
 - 取消活动报名的授权与超时处理以 `event/cancel-signup.md` 为准，避免重复确认或误取消新报名
+
+### 活动创建：先确定主办身份与必要设置
+
+所有活动创建需求（包括尚未指定个人或圈子的「帮我办个活动」）先读取 `event/create-event.md`，按其中「创建前的询问与分流」处理；有可用圈子创建权限且用户未指定主办方时，必须主动询问以个人还是圈子身份举办，不能默认个人，也不能因上下文出现圈子就默认圈子。
 
 ### 名片、活动变更后主动展示二维码
 

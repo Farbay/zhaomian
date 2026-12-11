@@ -4,7 +4,9 @@
 
 当前用户须已有名片，且为圈子管理员或有 `event.info.update` 权限；可先查 `search-circles.md` / `list-joined-circles.md` 的 `eventCreateAllowed`，无权限返回 HTTP `403`。
 
-这是固定默认设置的简化接口。需要草稿或自定义下方默认设置时，使用 `../event/create-event.md` 的完整接口并将 organizer 设为圈子；不要混用请求字段。
+创建前先按 `../event/create-event.md` 的「创建前的询问与分流」确认主办身份及必要设置；用户已明确指定本圈子主办时，只核实目标与权限，不重复询问个人还是圈子。
+
+这是固定默认设置的简化接口。只有用户接受下方全部固定设置时才使用；需要草稿或自定义其中任一设置时，使用 `../event/create-event.md` 的完整接口并将 organizer 设为圈子；不要混用请求字段。
 
 ## 请求
 
